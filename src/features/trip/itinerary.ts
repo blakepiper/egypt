@@ -27,7 +27,7 @@ export const tripDays: TripDay[] = [
     stops: [
       '8:00 a.m. Meet the guides at Iberotel Luxor. Our bags stay in the van during the West Bank tour.',
       'Visit Hatshepsut’s temple and the Colossi of Memnon.',
-      'Explore the Valley of the Kings, including the tombs of Tutankhamun (KV62), Ramesses VI (KV9) and Seti I (KV17).',
+      'Explore the Valley of the Kings, including the tombs of Tutankhamun, Ramesses VI and Seti I.',
       'Drive about an hour to Esna, stopping at a liquor store on the way.',
       'Check in, board the dahabiya and have dinner on the Nile.',
     ],

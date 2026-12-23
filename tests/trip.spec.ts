@@ -40,7 +40,7 @@ test('trip plans work across navigation and reloads', async ({ page }) => {
   await page.goto('itinerary/');
   const first = page.locator('#day-2027-01-11');
   await expect(first).toContainText('Valley of the Kings');
-  await expect(first).not.toContainText(/Karnak|El Hegz|lunch/i);
+  await expect(first).not.toContainText(/Karnak|El Hegz|lunch|KV[0-9]/i);
   await expect(page.locator('#day-2027-01-14')).toContainText('white party');
   await page.getByRole('navigation', { name: 'Main' }).getByText('Cairo Itinerary').click();
   await page.reload();
