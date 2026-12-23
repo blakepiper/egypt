@@ -18,3 +18,18 @@
   .packing-group, .cairo-day { break-inside: avoid; }
   .trip-itinerary-header button { display: none; }
 }
+.cairo-photo img { display: block; width: 100%; height: auto; }
+.cairo-photo figcaption { padding: .45rem .75rem; font-size: .8rem; }
+.cairo-photo + .cairo-illustrated { border-top: var(--archive-border); }
+@media (min-width: 720px) {
+  .cairo-illustrated { display: grid; grid-template-columns: 34% 1fr; align-items: center; }
+  .cairo-illustrated .cairo-photo { border-right: var(--archive-border); }
+  .cairo-illustrated ul { margin-inline: clamp(1rem, 3vw, 3rem); }
+}
+@media (max-width: 719px) {
+  .cairo-illustrated { display: flex; flex-direction: column-reverse; }
+}
+@media print {
+  .cairo-photo { display: none; }
+  .cairo-illustrated { display: block; }
+}

@@ -45,6 +45,12 @@ test('trip plans work across navigation and reloads', async ({ page }) => {
   await page.getByRole('navigation', { name: 'Main' }).getByText('Cairo Itinerary').click();
   await page.reload();
   await expect(page.getByText(/Grand Egyptian Museum/)).toBeVisible();
+  const photos = page.locator('.cairo-photo img');
+  await expect(photos).toHaveCount(4);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
   await page.getByRole('link', { name: 'Packing List' }).click();
   const outfit = page.getByRole('checkbox', { name: /White outfit/ });
   await outfit.check();

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { href } from '../../app/routes';
 import { Link } from '../../app/state';
 import { cairoDays, packingGroups } from './plans';
 import './plans.css';
@@ -16,6 +17,47 @@ function PlanHeader({ title, intro }: { title: string; intro: string }) {
   );
 }
 
+const photos = {
+  zamalek: {
+    alt: 'Lights along the Zamalek waterfront reflected in the Nile at night',
+    author: '© Vyacheslav Argenberg', license: 'BY 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File%3AEgypt%2C_Night_Cairo_and_river_Nile%2C_Zamalek_city_lights.jpg',
+    width: 1440, height: 960,
+  },
+  nile: {
+    alt: 'Boats on the Nile with Cairo Tower on the opposite bank',
+    author: 'Jorge Láscar', license: 'BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File%3AThe_Nile_river_and_Zamalek_island_and_Cairo_Tower_behind_%2814797781314%29.jpg',
+    width: 1440, height: 956,
+  },
+  giza: {
+    alt: 'Panorama of the Great Sphinx and the Great Pyramid at Giza',
+    author: 'kallerna', license: 'BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File%3ASphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg',
+    width: 1440, height: 410,
+  },
+  museum: {
+    alt: 'Statue of Ramesses II in the atrium of the Grand Egyptian Museum',
+    author: 'Richard Mortel', license: 'BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File%3AGrand_Hall_%28Atrium%29.jpg',
+    width: 825, height: 1100,
+  },
+};
+
+function CairoPhoto({ name }: { name: keyof typeof photos }) {
+  const photo = photos[name];
+  const licensePath = photo.license.toLowerCase().replace(' ', '/');
+  return (
+    <figure className="cairo-photo">
+      <img src={href(`/trip/${name}.webp`)} alt={photo.alt} width={photo.width} height={photo.height}
+        loading={name === 'zamalek' ? 'eager' : 'lazy'} />
+      <figcaption>
+        <a href={photo.source}>{photo.author}</a> · <a href={`https://creativecommons.org/licenses/${licensePath}/`}>CC {photo.license}</a> · resized
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Cairo() {
   return (
     <div className="page trip">
@@ -25,7 +67,11 @@ export function Cairo() {
           {index === 3 && <Link className="trip-textlink" to="/itinerary/">January 11–15 · Cruise itinerary from Luxor to Aswan →</Link>}
           <section className="trip-window trip-faq__topic">
             <div className="trip-titlebar"><h2>{day.title}</h2></div>
-            <ul>{day.items.map(item => <li key={item}>{item}</li>)}</ul>
+            {day.panorama && <CairoPhoto name={day.panorama} />}
+            <div className={day.photo ? 'cairo-illustrated' : undefined}>
+              {day.photo && <CairoPhoto name={day.photo} />}
+              <ul>{day.items.map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
           </section>
         </div>
       ))}

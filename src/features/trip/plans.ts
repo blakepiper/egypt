@@ -5,6 +5,7 @@ export const cairoDays = [
   },
   {
     title: 'Sat, Jan 9 · Arrive in Zamalek',
+    photo: 'zamalek' as const,
     items: ['Take an Uber or join your arranged transfer from Cairo airport. Check in at your hotel or apartment and have dinner on your own.',
       'The Crimson Sun Haven has a 3 p.m. check-in and 11 a.m. checkout. For other bookings, check your confirmation.'],
   },
@@ -15,12 +16,15 @@ export const cairoDays = [
   },
   {
     title: 'Fri, Jan 15 · Back to Cairo',
+    photo: 'nile' as const,
     items: ['Leave the boat around 8:30 a.m. for Aswan airport. The Air Cairo flight to Cairo leaves at 12:20 p.m.',
       'Transfer to Zamalek. Royal Harmony Loft and Above the Horizon both open for check-in at 3 p.m. Ask your host about luggage if you arrive early.',
       'Group dinner in Cairo. Venue to come.'],
   },
   {
     title: 'Sat, Jan 16 · Giza and the museum',
+    photo: 'museum' as const,
+    panorama: 'giza' as const,
     items: ['8 a.m. Meet the guide at the apartments for pickup. Breakfast at Khufu’s at 9 a.m.',
       '11 a.m.–1 p.m. Tour the Valley Temple, Sphinx, pyramids of Khafra, Khufu and Menkaure, and a noble’s tomb. Going inside the Great Pyramid and riding a camel are optional.',
       '1:30–5 p.m. Explore the Grand Egyptian Museum, including Tutankhamun’s collection and Khufu’s solar boat.',
