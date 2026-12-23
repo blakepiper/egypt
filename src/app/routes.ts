@@ -9,6 +9,8 @@ export type Route =
   | { name: 'home' }
   | { name: 'learn' }
   | { name: 'itinerary' }
+  | { name: 'cairo' }
+  | { name: 'packing' }
   | { name: 'faq' }
   | { name: 'trip-details' }
   | { name: 'wiki-index' }
@@ -61,6 +63,8 @@ export function parseRoute(pathname: string): Route {
   switch (first) {
     case 'learn':
     case 'itinerary':
+    case 'cairo':
+    case 'packing':
     case 'faq':
     case 'trip-details': return second ? { name: 'not-found', path } : { name: first };
     case 'wiki':
@@ -97,5 +101,5 @@ export function routePath(route: Route): string {
 }
 
 export function isTripRoute(route: Route): boolean {
-  return route.name === 'home' || route.name === 'itinerary' || route.name === 'faq' || route.name === 'trip-details';
+  return route.name === 'home' || route.name === 'itinerary' || route.name === 'cairo' || route.name === 'packing' || route.name === 'faq' || route.name === 'trip-details';
 }

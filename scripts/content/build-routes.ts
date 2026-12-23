@@ -7,7 +7,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tripDates, tripDays, tripDescription, tripDetails, tripTitle } from '../../src/features/trip/itinerary.js';
-import { faqIntro, faqTopics } from '../../src/features/trip/faq.js';
+import { cairoDays, packingGroups } from '../../src/features/trip/plans.js';
+import { faqIntro, faqTopics, flightImages, importantLinks } from '../../src/features/trip/faq.js';
 import type { ContentManifest, Journey, ObjectStudy } from '../../src/types/content.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -59,10 +60,19 @@ function itineraryFallback(): string {
     return `<section id="day-${day.date}" class="trip-day"><h2><time datetime="${day.date}">${escapeHtml(day.label)}</time> · ${escapeHtml(day.title)}</h2>${day.birthday ? '<p><strong>Sydney’s 30th birthday</strong></p>' : ''}<ul>${stops}</ul>${day.note ? `<p>${escapeHtml(day.note)}</p>` : ''}</section>`;
   }).join('');
   const details = tripDetails.map((group) => `<h3>${escapeHtml(group.title)}</h3><ul>${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`).join('');
-  return `<main id="main-content" class="page trip"><h1>Itinerary</h1><p>${escapeHtml(tripTitle)} · ${escapeHtml(tripDates)}</p><p>${escapeHtml(tripDescription)}</p>${days}<section id="trip-details"><h2>Trip details</h2>${details}</section></main>`;
+  return `<main id="main-content" class="page trip"><h1>Cruise Itinerary</h1><p>${escapeHtml(tripTitle)} · ${escapeHtml(tripDates)}</p><p>${escapeHtml(tripDescription)}</p>${days}<section id="trip-details"><h2>Trip details</h2>${details}</section></main>`;
+}
+
+function listFallback(title: string, groups: typeof cairoDays): string {
+  const sections = groups.map(group => {
+    const items = group.items.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    return `<section><h2>${escapeHtml(group.title)}</h2><ul>${items}</ul></section>`;
+  }).join('');
+  return `<main class="page trip"><h1>${title}</h1>${sections}</main>`;
 }
 
 function faqFallback(): string {
+  const resources = importantLinks.map(link => `<li><a href="${escapeHtml(link.path)}">${escapeHtml(link.label)}</a></li>`).join('');
   const topics = faqTopics.map((topic) => {
     const answers = topic.answers.map((answer) => {
       const paragraphs = answer.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
@@ -70,11 +80,13 @@ function faqFallback(): string {
         const url = link.path.startsWith('/') ? relativeUrl('/faq/', link.path) : link.path;
         return `<li><a href="${escapeHtml(url)}">${escapeHtml(link.label)}</a></li>`;
       }).join('');
-      return `<h3>${escapeHtml(answer.question)}</h3>${paragraphs}${links ? `<ul>${links}</ul>` : ''}`;
+      const images = answer.screenshots ? flightImages.map(image =>
+        `<p><a href="${relativeUrl('/faq/', image.path)}">${escapeHtml(image.caption)} · original screenshot</a></p>`).join('') : '';
+      return `<h3>${escapeHtml(answer.question)}</h3>${paragraphs}${images}${links ? `<ul>${links}</ul>` : ''}`;
     }).join('');
     return `<section id="${escapeHtml(topic.id)}"><h2>${escapeHtml(topic.title)}</h2>${answers}</section>`;
   }).join('');
-  return `<main id="main-content" class="page trip"><h1>Travel FAQ</h1><p>${escapeHtml(faqIntro)}</p>${topics}</main>`;
+  return `<main id="main-content" class="page trip"><h1>FAQ &amp; Important Links</h1><p>${escapeHtml(faqIntro)}</p><ul>${resources}</ul>${topics}</main>`;
 }
 
 export function collectRoutes(): RouteEntry[] {
@@ -84,8 +96,10 @@ export function collectRoutes(): RouteEntry[] {
 
   const routes: RouteEntry[] = [
     { path: '/', title: tripTitle, documentTitle: tripTitle, description: `Group trip · ${tripDates}. ${tripDescription}` },
-    { path: '/itinerary/', title: 'Itinerary', documentTitle: `Itinerary — ${tripTitle}`, description: `The day-by-day plan for ${tripDates}.`, fallback: itineraryFallback() },
-    { path: '/faq/', title: 'Travel FAQ', documentTitle: `Travel FAQ — ${tripTitle}`, description: faqIntro, fallback: faqFallback() },
+    { path: '/itinerary/', title: 'Cruise Itinerary', documentTitle: `Cruise Itinerary — ${tripTitle}`, description: `The day-by-day plan for ${tripDates}.`, fallback: itineraryFallback() },
+    { path: '/cairo/', title: 'Cairo Itinerary', documentTitle: `Cairo Itinerary — ${tripTitle}`, description: 'Cairo and Giza before and after the cruise.', fallback: listFallback('Cairo Itinerary', cairoDays) },
+    { path: '/packing/', title: 'Packing List', documentTitle: `Packing List — ${tripTitle}`, description: 'What to bring for Cairo and the Nile cruise.', fallback: listFallback('Packing List', packingGroups) },
+    { path: '/faq/', title: 'FAQ & Important Links', documentTitle: `FAQ & Important Links — ${tripTitle}`, description: faqIntro, fallback: faqFallback() },
     { path: '/trip-details/', title: 'Trip details', documentTitle: `Trip details — ${tripTitle}`, description: 'Transfers, cruise inclusions, and what to know before boarding.', redirect: '/itinerary/#trip-details' },
     { path: '/learn/', title: 'The Living Archive', documentTitle: 'The Living Archive', description: 'A sourced guide to ancient Egyptian religion, with evidence and uncertainty kept visible.' },
     { path: '/wiki/', title: 'Encyclopedia', description: `All ${manifest.counts.pages} articles in the archive, grouped by hub.` },

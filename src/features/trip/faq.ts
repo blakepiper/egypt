@@ -1,8 +1,21 @@
 interface AnswerLink { label: string; path: string }
-interface Answer { question: string; paragraphs: string[]; links?: AnswerLink[] }
+interface Answer { screenshots?: boolean; question: string; paragraphs: string[]; links?: AnswerLink[] }
 interface Topic { id: string; title: string; answers: Answer[] }
 
-export const faqIntro = 'Sydney’s notes on flights, hotels, cabins, payments, and what to pack for Egypt.';
+export const faqIntro = 'Keep the flight and accommodation tracker in the group chat. Use the links below for the boat, sightseeing and travel documents.';
+export const importantLinks: AnswerLink[] = [
+  { label: 'Boat photos', path: 'https://drive.google.com/drive/folders/1af98nbhu5eFcCINpEBiRgCe-JEmR5jUz?usp=drive_link' },
+  { label: 'Onboard amenities', path: 'https://drive.google.com/file/d/1Iu1_jPeXSnqOLvOFLPYJfO4qXZfhLuwd/view' },
+  { label: 'Operator’s draft itinerary', path: 'https://drive.google.com/file/d/16wby2l3SM614ZDsUmA3EEs2u9ta0Pi5b/view' },
+  { label: 'Cruise reviews', path: 'https://share.google/oaeoK2xnQrwyypcKz' },
+  { label: 'Sydney’s Google Maps pins', path: 'https://maps.app.goo.gl/h8BdHSYqTLx1HX1h7?g_st=i' },
+  { label: 'Air Cairo', path: 'https://aircairo.com/' },
+];
+export const flightImages = [
+  { path: '/trip/air-cairo-0.webp', caption: 'Cairo to Luxor · January 10 at 8:00 p.m.' },
+  { path: '/trip/air-cairo-1.webp', caption: 'Aswan to Cairo · Updated departure is 12:20 p.m. on January 15.' },
+];
+
 export const faqTopics: Topic[] = [
   {
     id: 'flights', title: 'Flights and transfers', answers: [
@@ -14,10 +27,13 @@ export const faqTopics: Topic[] = [
         ],
       },
       {
+        screenshots: true,
         question: 'Which domestic flights is the group booking?',
         paragraphs: [
-          'Cairo → Luxor: Sunday, January 10 at 8:00 p.m. Aswan → Cairo: Friday, January 15 at 12:05 p.m. All times are local.',
-          'Sydney’s estimates were about US$140 and US$149, respectively, with one carry-on and one checked bag. Check the schedule, fare, and bag allowance with the airline before paying. Sydney suggests skipping paid seat selection for now.',
+          'Both flights are nonstop on Air Cairo. All times are local.',
+          'Cairo → Luxor: Sunday, January 10, 8:00–9:00 p.m. (CAI → LXR).',
+          'Aswan → Cairo: Friday, January 15 at 12:20 p.m. (ASW → CAI). The original screenshot shows an earlier departure.',
+          'Plan for one carry-on and one checked bag per person. The screenshots show two checked bags. Check your ticket for the final allowance and departure time.',
           'Some guests are taking the sleeper train to Luxor or arriving there earlier. Coordinate alternate plans in the group chat.',
         ],
       },
@@ -25,7 +41,8 @@ export const faqTopics: Topic[] = [
         question: 'How will we get around?',
         paragraphs: [
           'The group plans to use Uber or a guide in Cairo. Coordinate large airport transfers with Sydney in the group chat.',
-          'The current plan for Monday, January 11 is pickup with luggage at Iberotel Luxor, a morning temple visit, and transfer to Esna for boarding. The pickup time and Friday’s Aswan airport transfer are to be confirmed.',
+          'Monday, January 11 at 8:00 a.m. Meet the guides with your luggage at Iberotel Luxor for the West Bank tour and transfer to Esna.',
+          'Friday, January 15 around 8:30 a.m. The tour company will pick us up at the boat and drive us to Aswan airport.',
         ],
       },
     ],
@@ -35,8 +52,8 @@ export const faqTopics: Topic[] = [
       {
         question: 'Where should I stay in Cairo?',
         paragraphs: [
-          'The group is coordinating individual hotel bookings around Zamalek for Saturday night, January 9, and for any nights after returning to Cairo on Friday, January 15. Hotel roommates can differ from cabin roommates.',
-          'Sydney’s shortlist includes Cairo Marriott and Hilton Cairo Zamalek Residences, with Sofitel Cairo Downtown Nile as another option. Sydney is looking for a cheaper group option after the Marriott rate increased.',
+          'We’re staying around Zamalek on January 9 and again from January 15. Check the group chat for your booking, address and checkout date.',
+          'Hotel options include Cairo Marriott, Hilton Cairo Zamalek Residences and Sofitel Cairo Downtown Nile.',
         ],
       },
       {
@@ -89,9 +106,13 @@ export const faqTopics: Topic[] = [
       {
         question: 'Do I need a visa?',
         paragraphs: [
-          'U.S. and British tourist passport holders need a visa for this itinerary. Egypt offers an online e-visa and eligible travelers can get a visa on arrival. If applying online, allow at least a week before travel. Check the current requirements, fees, and payment options for your passport before departure.',
+          'U.S. and British tourist passport holders need a visa. Check eligibility and passport requirements using the official links below.',
+          'For the digital visa on arrival at Cairo airport, budget US$39 per person from January 1, 2027, plus any handling fees. Buy the QR code no earlier than seven days before arrival. To avoid expiry, buy it on your travel day or at an airport kiosk. Check the expiry shown and save the code for passport control.',
+          'The separate e-Visa process requires applying at least seven days before departure. Choose one process.',
         ],
         links: [
+          { label: 'Cairo visa on arrival (QR code)', path: 'https://apps.visaonarrival.gov.eg/' },
+          { label: 'January fee update from the American University in Cairo', path: 'https://www.aucegypt.edu/services/travel/new-qr-code-entry-visa-system' },
           { label: 'Official Egyptian e-visa portal', path: 'https://www.visa2egypt.gov.eg/eVisa/Home' },
           { label: 'U.S. passport guidance', path: 'https://travel.state.gov/en/international-travel/travel-advisories/egypt.html' },
           { label: 'British passport guidance', path: 'https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements' },
@@ -107,7 +128,8 @@ export const faqTopics: Topic[] = [
       {
         question: 'Should I bring cash?',
         paragraphs: [
-          'Bring a card and some Egyptian pounds in small denominations for tips and market purchases. Acceptance varies by merchant and card network. Sydney plans to bring about US$100 in mixed denominations as a backup.',
+          'Bring a credit card, a debit card and small US dollar bills for tips and market purchases. Pack a mix of $1, $5, $10 and $20 bills.',
+          'Sydney suggests $70–80 per person for the crew for all four nights and about $10 per person for each guide. Bring an envelope for the crew tip.',
         ],
       },
     ],

@@ -10,6 +10,7 @@ import { AboutView, ArchiveView, FieldGuideView, ExploreView, WikiIndexView } fr
 import { NotFoundView } from './features/articles/NotFoundView';
 import { tripTitle } from './features/trip/itinerary';
 import { TripHome, TripItinerary } from './features/trip/TripViews';
+import { Cairo, Packing } from './features/trip/TripPlans';
 import { TripFaq } from './features/trip/TripFaq';
 import { isTripRoute } from './app/routes';
 import { HomeView } from './features/home/HomeView';
@@ -34,8 +35,10 @@ const Specimen = lazy(() => import('./features/specimen/Specimen').then((m) => (
 const TITLES: Record<string, string> = {
   home: tripTitle,
   learn: 'The Living Archive',
-  itinerary: 'Itinerary',
-  faq: 'Travel FAQ',
+  itinerary: 'Cruise Itinerary',
+  cairo: 'Cairo Itinerary',
+  packing: 'Packing List',
+  faq: 'FAQ & Important Links',
   'trip-details': 'Trip details',
   'wiki-index': 'Encyclopedia',
   atlas: 'Atlas',
@@ -81,6 +84,8 @@ function Routes() {
     switch (route.name) {
       case 'home': return <TripHome />;
       case 'itinerary': return <TripItinerary />;
+      case 'cairo': return <Cairo />;
+      case 'packing': return <Packing />;
       case 'faq': return <TripFaq />;
       case 'trip-details': return null;
       case 'learn': return <HomeView />;

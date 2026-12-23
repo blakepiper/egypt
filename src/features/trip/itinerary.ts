@@ -21,17 +21,16 @@ export const tripDays: TripDay[] = [
     date: '2027-01-11',
     label: 'Monday, Jan 11',
     title: 'Luxor to Esna',
-    image: 'luxor',
-    imageCaption: 'Karnak’s Hypostyle Hall',
-    highlight: 'Karnak & boarding day',
+    image: 'dahabiya',
+    imageCaption: 'Our dahabiya · cruise operator photo',
+    highlight: 'Valley of the Kings & boarding',
     stops: [
-      'Meet at Iberotel Luxor for pickup with luggage, then visit Karnak Temple with the group.',
-      'Drive about an hour from Luxor to Esna.',
-      'Visit the Temple of Esna, the Wekalet Al-Geddawi caravanserai, and Al-Qissariya market.',
-      'Board the dahabiya for lunch and sailing. Dinner aboard.',
+      '8:00 a.m. Meet the guides at Iberotel Luxor. Our bags stay in the van during the West Bank tour.',
+      'Visit Hatshepsut’s temple and the Colossi of Memnon.',
+      'Explore the Valley of the Kings, including the tombs of Tutankhamun (KV62), Ramesses VI (KV9) and Seti I (KV17).',
+      'Drive about an hour to Esna, stopping at a liquor store on the way.',
+      'Check in, board the dahabiya and have dinner on the Nile.',
     ],
-    note: 'The cruise operator lists a visit to El Hegz after embarkation. The timing is to be confirmed with the group’s Karnak visit.',
-    reading: { path: '/wiki/esna-khnum-temple-and-layered-town/', label: 'Read about Esna' },
   },
   {
     date: '2027-01-12',
@@ -57,7 +56,7 @@ export const tripDays: TripDay[] = [
     stops: [
       'Visit Bisaw Island for Nile fishing and traditional sun-bread baking.',
       'Explore the sandstone quarry and shrines at Gebel el-Silsila.',
-      'Have a barbecue dinner. The day’s catch may be part of the meal.',
+      'Moonlight barbecue on board, followed by 2027 Bingo. Bring your predictions for politics and pop culture.',
     ],
     reading: { path: '/wiki/gebel-el-silsila-quarrying-sacred-landscape/', label: 'Read about the quarry and shrines' },
   },
@@ -67,14 +66,15 @@ export const tripDays: TripDay[] = [
     title: 'Kom Ombo and Daraw',
     image: 'komombo',
     imageCaption: 'Kom Ombo’s riverside temple',
-    highlight: 'Temples, a market & farewell dinner',
+    highlight: 'Nubian visit & white party',
     birthday: true,
     stops: [
       'Visit the double temple of Sobek and Haroeris at Kom Ombo and see mummified crocodiles at the Crocodile Museum.',
       'Shop for dinner ingredients at the Daraw market and learn about the camel trade.',
-      'Swim or kayak if you’d like, then have farewell dinner aboard.',
+      'Visit a Nubian community, then swim or kayak if you’d like as we sail toward Aswan.',
+      'Celebrate Sydney’s birthday with a white party at our farewell dinner. Pack a white outfit.',
     ],
-    note: 'The operator also lists a visit to a Nubian community. Confirm with the group whether it’s on the schedule.',
+    note: '“Wear white, black out.” — Kerry',
     reading: { path: '/wiki/kom-ombo-sobek-harwer-and-crocodiles/', label: 'Read about Kom Ombo' },
   },
   {
@@ -86,9 +86,9 @@ export const tripDays: TripDay[] = [
     highlight: 'Breakfast aboard & the Cairo flight',
     stops: [
       'Have breakfast aboard and check out in Aswan.',
-      'The group plans to take the 12:05 p.m. flight to Cairo.',
+      'Around 8:30 a.m. The tour operator picks us up at the boat and drives us to Aswan airport.',
+      'Take the 12:20 p.m. flight to Cairo with Air Cairo.',
     ],
-    note: 'Checkout time and airport transfer arrangements are to be confirmed.',
   },
 ];
 
@@ -96,8 +96,8 @@ export const tripDetails = [
   {
     title: 'Transfers',
     items: [
-      'Monday: The group plans to be picked up with luggage at Iberotel Luxor, visit Karnak, then drive to Esna. The pickup time is to be confirmed.',
-      'Friday: Breakfast and checkout in Aswan before the group’s planned 12:05 p.m. flight to Cairo. The airport transfer is to be confirmed.',
+      'Monday at 8:00 a.m. Meet at Iberotel Luxor with luggage for the West Bank tour and transfer to Esna.',
+      'Friday around 8:30 a.m. Leave the boat for Aswan airport. Air Cairo departs at 12:20 p.m.',
     ],
   },
   {

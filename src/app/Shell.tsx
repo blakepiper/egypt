@@ -8,8 +8,10 @@ import { tripTitle } from '../features/trip/itinerary';
 import { contentManifest } from '../generated';
 
 const TRIP_NAV = [
-  { to: '/itinerary/', label: 'Itinerary', icon: 'water' as const },
-  { to: '/faq/', label: 'Travel FAQ', icon: 'compass' as const },
+  { to: '/itinerary/', label: 'Cruise Itinerary', icon: 'water' as const },
+  { to: '/cairo/', label: 'Cairo Itinerary', icon: 'temple' as const },
+  { to: '/packing/', label: 'Packing List', icon: 'archive' as const },
+  { to: '/faq/', label: 'FAQ & Links', icon: 'compass' as const },
   { to: '/learn/', label: 'Learn About Ancient Egypt', icon: 'book' as const },
 ];
 
@@ -26,6 +28,8 @@ const ARCHIVE_NAV = [
 
 function navIsCurrent(to: string, route: Route): boolean {
   if (to === '/itinerary/') return route.name === 'itinerary';
+  if (to === '/cairo/') return route.name === 'cairo';
+  if (to === '/packing/') return route.name === 'packing';
   if (to === '/faq/') return route.name === 'faq';
   if (to === '/wiki/') return route.name === 'wiki-index' || route.name === 'article';
   if (to === '/atlas/') return route.name === 'atlas';

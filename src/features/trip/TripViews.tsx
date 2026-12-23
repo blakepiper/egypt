@@ -27,8 +27,8 @@ export function TripHome() {
             <h1 id="trip-title">{tripTitle}</h1>
             <p className="trip-hero__intro">Five days on the Nile with Sydney’s friends, from the temples of Luxor to the banks of Aswan.</p>
             <div className="trip-actions">
-              <Link className="archive-button archive-button--primary" to={itineraryPath}>Explore the itinerary <span aria-hidden="true">↗</span></Link>
-              <Link className="trip-textlink" to="/faq/">Travel FAQ</Link>
+              <Link className="archive-button archive-button--primary" to={itineraryPath}>Cruise itinerary <span aria-hidden="true">↗</span></Link>
+              <Link className="trip-textlink" to="/cairo/">Cairo itinerary</Link>
             </div>
           </div>
           <figure className="trip-hero__image">
@@ -51,7 +51,7 @@ export function TripHome() {
       <section aria-labelledby="week-heading">
         <div className="trip-section-heading">
           <h2 id="week-heading">Five days on the Nile</h2>
-          <Link className="trip-textlink" to={itineraryPath}>Full itinerary <span aria-hidden="true">↗</span></Link>
+          <Link className="trip-textlink" to={itineraryPath}>Cruise itinerary <span aria-hidden="true">↗</span></Link>
         </div>
         <ol className="trip-postcards">
           {tripDays.map((day) => (
@@ -87,7 +87,7 @@ export function TripItinerary() {
       <header className="trip-itinerary-header">
         <div>
           <p className="trip-kicker">{tripDates} · Luxor → Aswan</p>
-          <h1>Itinerary</h1>
+          <h1>Cruise Itinerary</h1>
           <p className="trip-print-title">{tripTitle}</p>
           <p>{tripDescription}</p>
         </div>
@@ -114,7 +114,7 @@ export function TripItinerary() {
           <div className="trip-day__layout">
             <figure>
               <img src={postcard(day.image)} alt="" width="768" height="512" loading="lazy" />
-              <figcaption>{day.imageCaption} · illustration</figcaption>
+              <figcaption>{day.imageCaption}{day.image !== 'dahabiya' && ' · illustration'}</figcaption>
             </figure>
             <div className="trip-day__copy">
               <h2>{day.title}</h2>
